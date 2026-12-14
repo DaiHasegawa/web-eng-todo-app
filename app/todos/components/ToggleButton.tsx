@@ -15,7 +15,6 @@ export function ToggleButton({ id: id, completed: initialCompleted }: ToggleButt
     return (
         <button
             type="button"
-            aria-pressed={completed}
             onClick={() => setCompleted((current) => !current)}
         >
             {completed ? "完了" : "未完了"}
