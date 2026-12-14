@@ -1,0 +1,14 @@
+import "server-only"
+import type { Todo } from "@/lib/types";
+
+const todos: Todo[] = [
+    { id: 1, title: "Learn React", completed: true },
+    { id: 2, title: "Comfirm Props", completed: false },
+    { id: 3, title: "Update State", completed: false },
+]
+
+export async function getTodos(): Promise<Todo[]> {
+    await new Promise<void>((resolve) => setTimeout(resolve, 1500));
+    // throw new Error("取得失敗の確認用");
+    return todos;
+}
