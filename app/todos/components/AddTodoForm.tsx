@@ -2,18 +2,31 @@
 
 import { useState } from "react";
 
-export function AddTodoForm() {
-    const [title, setTitle] = useState<string>("");
+type AddTodoFormProps = { onAdd: (title: string) => Promise<void> };
 
-    console.log("clientで実行");
+export function AddTodoForm({ onAdd }: AddTodoFormProps) {
+    const [title, setTitle] = useState<string>("");
+    const [error, setError] = useState<string>("");
 
     return (
-        <section>
+        <form
+            onSubmit={async (event) => {
+                event.preventDefault();
+                setError("");
+                try {
+                    await onAdd(title);
+                    setTitle("");
+                } catch {
+                    setError("追加できなかった");
+                }
+            }}
+        >
             <label>
+                新しいTODO
                 <input value={title} onChange={(event) => setTitle(event.target.value)} />
             </label>
-            <p>入力中：{title}</p>
-            <p>今回は入力の確認まで。</p>
-        </section>
+            <button type="submit">追加</button>
+            {error && <p>{error}</p>}
+        </form>
     );
 }
